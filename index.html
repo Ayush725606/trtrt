@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Really, Really Sorry</title>
+  <style>
+    :root {
+      --bg-1: #fff1f2;
+      --bg-2: #ffe4e6;
+      --bg-3: #fce7f3;
+      --card: rgba(255, 255, 255, 0.88);
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --soft: #ffe4e6;
+      --border: #fecdd3;
+      --shadow: 0 20px 55px rgba(225, 29, 72, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      background-size: 220% 220%;
+      animation: bgShift 11s ease infinite;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% { opacity: 0.35; }
+      85% { opacity: 0.35; }
+      100% {
+        transform: translateY(-112vh) rotate(25deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 600px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 28px;
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .puppy-face {
+      font-size: 4.2rem;
+      line-height: 1;
+      margin: 8px 0 12px;
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+      animation: gentleBounce 2.4s ease-in-out infinite;
+    }
+
+    .puppy-face:active {
+      transform: scale(1.2) rotate(-8deg);
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .section-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fff1f2;
+      color: var(--accent);
+      border: 1px solid #fecdd3;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      resize: vertical;
+      border: 1px solid #fda4af;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: #fda4af;
+      background: #fff1f2;
+    }
+
+    .choice-btn.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.2);
+    }
+
+    .meter-wrap {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .meter-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 14px;
+      background: #ffe4e6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 30%;
+      background: linear-gradient(90deg, #fb7185, var(--accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .hold-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn-hold {
+      background: #fff1f2;
+      color: var(--accent);
+      border: 1.5px dashed var(--accent);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-hold:active {
+      background: #ffe4e6;
+    }
+
+    .arena {
+      position: relative;
+      min-height: 64px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .main-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-forgive {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
+    }
+
+    .btn-forgive:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-mad {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #d1d5db;
+      position: relative;
+      transition: transform 0.18s ease, left 0.18s ease, top 0.18s ease;
+    }
+
+    .status-msg {
+      min-height: 24px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .footer-tools {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .ghost-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ghost-btn:hover {
+      color: var(--text);
+      background: #fff;
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div class="floating-hearts" id="hearts"></div>
+
+  <main class="card" id="card">
+    <div class="top-bar">
+      <div class="badge">💌 Interactive Apology</div>
+      <label class="toggle-pill">
+        <input type="checkbox" id="dodgeToggle" checked />
+        Runaway "Still Mad" button
+      </label>
+    </div>
+
+    <div class="puppy-face" id="emoji" title="Tap me for a surprise!">🥺</div>
+    <h1 id="headline">I'm Really Sorry</h1>
+    <p class="subtitle" id="subtext">
+      Tap the emoji, pick your peace offerings, hold the heart button to boost sincerity, or make your choice below.
+    </p>
+
+    <div class="section-box">
+      <div class="section-label">
+        <span>1. Pick or write the apology note</span>
+      </div>
+      <div class="preset-row">
+        <button type="button" class="preset-chip" data-note="I'm sorry for losing my patience earlier. You deserve calm and kindness from me.">Lost patience</button>
+        <button type="button" class="preset-chip" data-note="I'm sorry I was distracted and didn't really listen. You have my full attention now.">Didn't listen</button>
+        <button type="button" class="preset-chip" data-note="I'm sorry for being late and messing up our plans. Let me make it right today.">Running late</button>
+      </div>
+      <textarea id="apologyNote">I'm sorry for letting you down. I care about you a lot and want to do better.</textarea>
+    </div>
+
+    <div class="section-box">
+      <div class="section-label">
+        <span>2. Choose your peace offerings (tap to toggle)</span>
+        <span id="offerCount">0 selected</span>
+      </div>
+      <div class="chips-grid" id="offeringsGrid">
+        <button type="button" class="choice-btn" data-offer="Warm hug">🤗 Warm hug</button>
+        <button type="button" class="choice-btn" data-offer="Favorite snack/dessert">🍫 Favorite snack</button>
+        <button type="button" class="choice-btn" data-offer="TV & playlist control">🎬 TV & playlist control</button>
+        <button type="button" class="choice-btn" data-offer="Coffee / tea run">☕ Coffee / tea run</button>
+        <button type="button" class="choice-btn" data-offer="Extra patience all week">🕊️ Extra patience</button>
+      </div>
+    </div>
+
+    <div class="meter-wrap">
+      <div class="meter-header">
+        <span>Sincerity & Effort Meter</span>
+        <span id="meterLabel">30% — Getting started</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+      <div class="hold-row">
+        <button type="button" class="btn-hold" id="holdBtn">❤️ Hold down to charge sincerity</button>
+        <span style="font-size: 0.78rem; color: var(--muted);" id="emojiTapHint">Emoji boops: 0</span>
+      </div>
+    </div>
+
+    <div class="arena" id="arena">
+      <button type="button" class="main-btn btn-forgive" id="forgiveBtn">Forgive Me 💖</button>
+      <button type="button" class="main-btn btn-mad" id="madBtn">Still Mad 😤</button>
+    </div>
+
+    <p class="status-msg" id="statusMsg"></p>
+
+    <div class="footer-tools">
+      <button type="button" class="ghost-btn" id="copyBtn">📋 Copy Apology Summary</button>
+      <button type="button" class="ghost-btn" id="resetBtn">↺ Reset</button>
+    </div>
+  </main>
+
+  <script>
+    const heartsContainer = document.getElementById("hearts");
+    const heartSymbols = ["💗", "💕", "🌸", "✨", "🤍"];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("div");
+      el.className = "heart-float";
+      el.textContent = heartSymbols[i % heartSymbols.length];
+      el.style.left = `${Math.random() * 100}%`;
+      el.style.animationDuration = `${7 + Math.random() * 7}s`;
+      el.style.animationDelay = `${Math.random() * 6}s`;
+      el.style.fontSize = `${16 + Math.random() * 14}px`;
+      heartsContainer.appendChild(el);
+    }
+
+    const emoji = document.getElementById("emoji");
+    const headline = document.getElementById("headline");
+    const subtext = document.getElementById("subtext");
+    const noteInput = document.getElementById("apologyNote");
+    const meterFill = document.getElementById("meterFill");
+    const meterLabel = document.getElementById("meterLabel");
+    const statusMsg = document.getElementById("statusMsg");
+    const offerCount = document.getElementById("offerCount");
+    const madBtn = document.getElementById("madBtn");
+    const forgiveBtn = document.getElementById("forgiveBtn");
+    const dodgeToggle = document.getElementById("dodgeToggle");
+    const arena = document.getElementById("arena");
+
+    let effort = 30;
+    let boops = 0;
+    let holdTimer = null;
+    const selectedOffers = new Set();
+
+    const boopFaces = ["🥺", "🥹", "🙏", "🙇", "🐶", "💞"];
+    const boopLines = [
+      "Boop received! Sincerity rising...",
+      "I promise I'm listening.",
+      "Please don't stay mad forever!",
+      "Adding extra care to this apology.",
+      "You're my favorite person, even when I mess up.",
+      "100% effort mode activated!"
+    ];
+
+    function setEffort(val, customLabel) {
+      effort = Math.max(5, Math.min(100, Math.round(val)));
+      meterFill.style.width = `${effort}%`;
+      let status = "Getting started";
+      if (effort >= 100) status = "Maximum sincerity unlocked!";
+      else if (effort >= 75) status = "Very earnest";
+      else if (effort >= 50) status = "Warming up";
+      meterLabel.textContent = customLabel || `${effort}% — ${status}`;
+    }
+
+    // Preset apology chips
+    document.querySelectorAll(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        noteInput.value = chip.dataset.note;
+        setEffort(effort + 10);
+        statusMsg.textContent = "Updated the apology note.";
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, ["💌", "✨"], 8);
+      });
+    });
+
+    // Emoji tap interaction
+    emoji.addEventListener("click", (e) => {
+      boops++;
+      document.getElementById("emojiTapHint").textContent = `Emoji boops: ${boops}`;
+      emoji.textContent = boopFaces[boops % boopFaces.length];
+      setEffort(effort + 8);
+      statusMsg.textContent = boopLines[(boops - 1) % boopLines.length];
+      spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || 180, ["💗", "✨", "🥺"], 10);
+    });
+
+    // Peace offerings toggle
+    document.querySelectorAll(".choice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.offer;
+        if (selectedOffers.has(val)) {
+          selectedOffers.delete(val);
+          btn.classList.remove("selected");
+          setEffort(effort - 8);
+        } else {
+          selectedOffers.add(val);
+          btn.classList.add("selected");
+          setEffort(effort + 14);
+        }
+        offerCount.textContent = `${selectedOffers.size} selected`;
+        statusMsg.textContent = selectedOffers.size
+          ? `Peace offerings ready: ${Array.from(selectedOffers).join(", ")}`
+          : "No peace offerings selected yet.";
+      });
+    });
+
+    // Hold-to-charge meter
+    const holdBtn = document.getElementById("holdBtn");
+    function startHold() {
+      clearInterval(holdTimer);
+      holdTimer = setInterval(() => {
+        if (effort < 100) {
+          setEffort(effort + 3);
+          statusMsg.textContent = "Charging sincerity...";
+        } else {
+          clearInterval(holdTimer);
+          emoji.textContent = "🥹";
+          statusMsg.textContent = "Sincerity meter at 100%!";
+        }
+      }, 70);
+    }
+    function stopHold() {
+      clearInterval(holdTimer);
+    }
+    holdBtn.addEventListener("mousedown", startHold);
+    holdBtn.addEventListener("touchstart", (e) => { e.preventDefault(); startHold(); }, { passive: false });
+    ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach((evt) =>
+      holdBtn.addEventListener(evt, stopHold)
+    );
+
+    // Runaway "Still Mad" button
+    function dodgeButton() {
+      if (!dodgeToggle.checked) return;
+      const maxX = Math.max(40, arena.clientWidth - madBtn.offsetWidth - 10);
+      const randX = Math.random() * maxX - maxX / 2;
+      const randY = (Math.random() - 0.5) * 36;
+      madBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+      setEffort(effort + 5);
+      statusMsg.textContent = "Whoa, that button is shy—try forgiving instead!";
+    }
+
+    madBtn.addEventListener("mouseenter", dodgeButton);
+    madBtn.addEventListener("click", () => {
+      if (!dodgeToggle.checked) {
+        setEffort(effort + 15);
+        emoji.textContent = "🙇";
+        statusMsg.textContent = "Fair enough. I'll keep trying and give you space.";
+      } else {
+        dodgeButton();
+      }
+    });
+
+    dodgeToggle.addEventListener("change", () => {
+      if (!dodgeToggle.checked) {
+        madBtn.style.transform = "translate(0px, 0px)";
+        statusMsg.textContent = "Runaway mode turned off.";
+      }
+    });
+
+    // Forgive button
+    forgiveBtn.addEventListener("click", () => {
+      emoji.textContent = "🥰";
+      headline.textContent = "Thank You! Fresh Start";
+      subtext.textContent = "I really appreciate your grace. Let's make today great.";
+      setEffort(100, "100% — Forgiven & restored!");
+      const offersText = selectedOffers.size
+        ? ` Redeeming: ${Array.from(selectedOffers).join(" + ")}.`
+        : "";
+      statusMsg.textContent = `Yay!! Peace restored.${offersText}`;
+      launchConfetti();
+    });
+
+    // Copy summary
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const summary = [
+        "Apology Note:",
+        noteInput.value.trim(),
+        `Sincerity Meter: ${effort}%`,
+        `Peace Offerings: ${selectedOffers.size ? Array.from(selectedOffers).join(", ") : "None chosen yet"}`
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(summary);
+        statusMsg.textContent = "Apology summary copied to clipboard!";
+      } catch {
+        statusMsg.textContent = "Couldn't auto-copy here—you can copy the text box directly.";
+      }
+    });
+
+    // Reset
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      effort = 30;
+      boops = 0;
+      selectedOffers.clear();
+      document.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+      document.getElementById("emojiTapHint").textContent = "Emoji boops: 0";
+      offerCount.textContent = "0 selected";
+      emoji.textContent = "🥺";
+      headline.textContent = "I'm Really Sorry";
+      subtext.textContent = "Tap the emoji, pick your peace offerings, hold the heart button to boost sincerity, or make your choice below.";
+      madBtn.style.transform = "translate(0px, 0px)";
+      setEffort(30);
+      statusMsg.textContent = "Reset back to square one.";
+    });
+
+    // Canvas FX: bursts + celebration confetti
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function spawnBurst(x, y, glyphs, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = 2 + Math.random() * 4;
+        particles.push({
+          kind: "glyph",
+          glyph: glyphs[i % glyphs.length],
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          alpha: 1,
+          size: 16 + Math.random() * 8
+        });
+      }
+      startLoop();
+    }
+
+    function launchConfetti() {
+      const colors = ["#e11d48", "#fb7185", "#f472b6", "#fbbf24", "#34d399"];
+      for (let i = 0; i < 100; i++) {
+        particles.push({
+          kind: "rect",
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.4,
+          w: 6 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2.5 + Math.random() * 4,
+          vx: -2 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2,
+          vRot: -0.08 + Math.random() * 0.16,
+          alpha: 1
+        });
+      }
+      startLoop();
+    }
+
+    function startLoop() {
+      if (animId) return;
+      let frames = 0;
+      function tick() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.kind === "glyph") {
+            p.vy += 0.08;
+            p.alpha -= 0.02;
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.font = `${p.size}px sans-serif`;
+            ctx.fillText(p.glyph, p.x, p.y);
+          } else {
+            p.rot += p.vRot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        });
+        ctx.globalAlpha = 1;
+        particles = particles.filter((p) => p.y < canvas.height + 40 && p.alpha > 0);
+        if (particles.length > 0 && frames < 300) {
+          animId = requestAnimationFrame(tick);
+        } else {
+          animId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animId = requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
